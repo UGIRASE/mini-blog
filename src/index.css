@@ -1,0 +1,433 @@
+
+@import "tailwindcss";
+
+/* =========================
+   1. GENERAL SETTINGS
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: lightblue;
+  color: yellowgreen;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================
+   2. NAVBAR
+========================= */
+
+.site-header {
+  background: gray;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.navbar {
+  max-width: 1200px;
+  min-height: 76px;
+  margin: auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #172b24;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #267451;
+  color: white;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.user-label {
+  color: #475569;
+  font-weight: 600;
+}
+
+/* =========================
+   3. BUTTONS
+========================= */
+
+.button,
+.navbar button,
+.post-actions button,
+.comment-section button,
+.create-post-form button,
+.dashboard-container button {
+  border: none;
+  background: #267451;
+  color: white;
+  padding: 10px 17px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.button:hover,
+.navbar button:hover,
+.post-actions button:hover,
+.comment-section button:hover,
+.create-post-form button:hover,
+.dashboard-container button:hover {
+  background: #195a3c;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   4. DASHBOARD
+========================= */
+
+.dashboard-container {
+  max-width: 1050px;
+  margin: 45px 24px;
+  padding: 0 24px;
+  min-height: 70vh;
+  text-align: left;
+}
+
+.dashboard-container h2 {
+  color: #1f513a;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.dashboard-container h3 {
+  margin-top: 30px;
+}
+
+/* =========================
+   5. BLOG POSTS
+========================= */
+
+.posts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 900px;
+  margin: 28px 0;
+}
+
+.post-card {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+  overflow-wrap: anywhere;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+.post-card h3 {
+  color: #1f513a;
+  font-size: 23px;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.post-card > p {
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.post-card small {
+  color: #64748b;
+}
+
+/* =========================
+   6. EDIT AND DELETE POSTS
+========================= */
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* =========================
+   7. CREATE AND EDIT FORMS
+========================= */
+
+.create-post-container {
+  max-width: 760px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+.create-post-form {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.05);
+}
+
+.create-post-form h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+  color: #1f513a;
+  font-size: 26px;
+}
+
+.create-post-form label {
+  display: block;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.create-post-form input,
+.create-post-form textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+}
+
+.create-post-form input:focus,
+.create-post-form textarea:focus,
+.comment-section textarea:focus {
+  border-color: #267451;
+  box-shadow: 0 0 0 3px rgba(38, 116, 81, 0.12);
+}
+
+.create-post-form textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* =========================
+   8. COMMENTS SECTION
+========================= */
+
+.comment-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.comment-section h3 {
+  font-size: 19px;
+  color: #1f513a;
+  margin: 0 0 16px;
+}
+
+.comment-section form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.comment-section textarea {
+  display: block;
+  width: 100%;
+  min-height: 85px;
+  padding: 13px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+  resize: vertical;
+  background: #ffffff;
+}
+
+.comment-section button {
+  width: fit-content;
+  padding: 9px 16px;
+}
+
+/* Individual comment */
+
+.comment-card {
+  background: #f8faf9;
+  border: 1px solid #e5e7eb;
+  padding: 16px;
+  margin-top: 13px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.comment-card strong {
+  color: #267451;
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.comment-card p {
+  color: #374151;
+  line-height: 1.7;
+  margin: 5px 0 14px;
+  white-space: pre-wrap;
+}
+
+.comment-card button {
+  margin-right: 8px;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+/* Delete button */
+
+.comment-card button:last-child {
+  background: #dc2626;
+}
+
+.comment-card button:last-child:hover {
+  background: #b91c1c;
+}
+
+/* =========================
+   9. ERROR MESSAGES
+========================= */
+
+.error-message,
+.navbar-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.navbar-error {
+  max-width: 1200px;
+  margin: 0 auto 10px;
+}
+
+/* =========================
+   10. MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+  .navbar {
+    min-height: 65px;
+    padding: 12px 15px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .user-label {
+    font-size: 12px;
+  }
+
+  .dashboard-container {
+    margin: 25px 15px;
+    padding: 0 15px;
+  }
+
+  .dashboard-container h2 {
+    font-size: 24px;
+  }
+
+  .posts-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .post-card,
+  .create-post-form {
+    padding: 18px;
+  }
+
+  .post-card h3 {
+    font-size: 20px;
+  }
+
+  .post-card > p {
+    font-size: 15px;
+  }
+
+  .create-post-container {
+    margin: 25px auto;
+  }
+
+  .post-actions {
+    gap: 8px;
+  }
+
+  .comment-card {
+    padding: 13px;
+  }
+}
